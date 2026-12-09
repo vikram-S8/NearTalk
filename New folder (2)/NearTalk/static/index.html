@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NearTalk | Local Messenger</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo">N</div>
+            <div>
+                <h1>NearTalk</h1>
+                <p>LOCAL NETWORK MESSENGER</p>
+            </div>
+        </div>
+        <div class="online-status">
+            <span></span> LOCAL MODE
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HOME SCREEN -->
+        <section id="homeScreen" class="home-screen">
+
+            <div class="hero">
+                <div class="hero-icon">✦</div>
+                <p class="eyebrow">NO CLOUD. NO INTERNET REQUIRED.</p>
+                <h2>Talk to people<br>around you.</h2>
+                <p class="hero-description">
+                    Create a private local room and start chatting
+                    directly with friends on the same network.
+                </p>
+            </div>
+
+            <div class="connection-card">
+                <div class="card-heading">
+                    <div>
+                        <span class="eyebrow">YOUR DEVICE</span>
+                        <h3>Local IP address</h3>
+                    </div>
+                    <span class="device-icon">⌘</span>
+                </div>
+
+                <div id="hostIps" class="ip-address">
+                    Detecting your IP...
+                </div>
+
+                <p class="small-note">
+                    Share this address with your friend.
+                </p>
+            </div>
+
+            <div class="action-grid">
+
+                <button class="action-card create-card"
+                    onclick="showMode('create')">
+                    <span class="action-icon">＋</span>
+                    <span class="action-title">Create a room</span>
+                    <span class="action-description">
+                        Host a conversation
+                    </span>
+                    <span class="action-arrow">→</span>
+                </button>
+
+                <button class="action-card join-card"
+                    onclick="showMode('join')">
+                    <span class="action-icon">↗</span>
+                    <span class="action-title">Join a room</span>
+                    <span class="action-description">
+                        Connect with a friend
+                    </span>
+                    <span class="action-arrow">→</span>
+                </button>
+
+            </div>
+
+            <p class="security-note">
+                Both devices must be connected to the same
+                Wi-Fi or mobile hotspot.
+            </p>
+
+        </section>
+
+
+        <!-- ROOM FORM -->
+        <section id="formScreen" class="form-screen" hidden>
+
+            <button class="back-button" onclick="showMode('home')">
+                ← Back
+            </button>
+
+            <div class="form-heading">
+                <div id="formIcon" class="form-icon">＋</div>
+                <p class="eyebrow" id="formEyebrow">HOST</p>
+                <h2 id="formTitle">Create your room</h2>
+                <p id="formDescription">
+                    Choose your name and a unique room code.
+                </p>
+            </div>
+
+            <div class="form-card">
+
+                <div class="field">
+                    <label>Your name</label>
+                    <input id="name" maxlength="24"
+                        placeholder="Enter your name">
+                </div>
+
+                <div class="field">
+                    <label>Room code</label>
+                    <input id="room" maxlength="24"
+                        placeholder="Example: FRIENDS10">
+                    <p class="field-help" id="roomHelp">
+                        Share this code with your friend.
+                    </p>
+                </div>
+
+                <button id="actionBtn" class="primary-button"
+                    onclick="submitRoom()">
+                    Create room →
+                </button>
+
+                <p id="joinHint" class="hint"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAT SCREEN -->
+        <section id="chatScreen" class="chat-screen" hidden>
+
+            <aside class="chat-sidebar">
+
+                <div class="sidebar-brand">
+                    <div class="brand-logo">N</div>
+                    <strong>NearTalk</strong>
+                </div>
+
+                <div class="room-info">
+                    <span class="eyebrow">CONNECTED ROOM</span>
+                    <h2 id="roomLabel"></h2>
+                    <button class="copy-room" onclick="copyRoomCode()">
+                        Copy room code
+                    </button>
+                </div>
+
+                <div class="people-section">
+                    <span class="eyebrow">PEOPLE ONLINE</span>
+                    <div id="users" class="users"></div>
+                </div>
+
+                <button class="leave-button" onclick="leaveRoom()">
+                    Leave conversation
+                </button>
+
+            </aside>
+
+            <div class="chat-main">
+
+                <header class="chat-header">
+                    <div>
+                        <h2>Conversation</h2>
+                        <p id="connection">Connecting...</p>
+                    </div>
+                    <div class="chat-status">
+                        <span></span> LIVE
+                    </div>
+                </header>
+
+                <div id="messages" class="messages"></div>
+
+                <footer class="composer">
+                    <div id="typing" class="typing"></div>
+
+                    <div class="compose-row">
+
+                        <input id="text" type="text"
+                            maxlength="2000"
+                            placeholder="Write a message..."
+                            onkeydown="if(event.key==='Enter') sendMessage()"
+                            oninput="typingChanged()">
+
+                        <input type="file" id="file" hidden
+                            onchange="sendFile()">
+
+                        <button class="attach-button"
+                            title="Attach file"
+                            onclick="document.getElementById('file').click()">
+                            ＋
+                        </button>
+
+                        <button class="send-button"
+                            onclick="sendMessage()">
+                            Send ↗
+                        </button>
+
+                    </div>
+                </footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        NEARTALK V1.4 · BUILT FOR LOCAL COMMUNICATION
+    </footer>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
